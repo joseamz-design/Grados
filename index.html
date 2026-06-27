@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reglamento Grados y Títulos — UPLA</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --parch:   #f2e8d5;
+  --parch2:  #e8d9b8;
+  --parch3:  #d9c89a;
+  --ink:     #2a1f0e;
+  --ink2:    #3d2c12;
+  --clay:    #8b4513;
+  --rust:    #b5451b;
+  --amber:   #c8860a;
+  --sage:    #5a7a52;
+  --terr:    #9c6b3c;
+  --mud:     #6b4a24;
+  --stone:   #7a7060;
+  --cream:   #faf6ed;
+  --warm-w:  #fff8ec;
+ 
+  /* chapter accent colors — all warm earth tones */
+  --a1: #b5451b; /* rust red */
+  --a2: #8b6914; /* old gold */
+  --a3: #5a7a52; /* sage green */
+  --a4: #9c6b3c; /* terracotta */
+  --a5: #6b4a24; /* dark mud */
+  --a6: #7a5c3a; /* walnut */
+  --a7: #4a6b5a; /* forest */
+  --a8: #8b4513; /* saddle brown */
+}
+ 
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'Source Serif 4',serif;
+  background:var(--parch);
+  color:var(--ink);
+  overflow-x:hidden;
+  line-height:1.7;
+  background-image:
+    url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+ 
+/* ━━━ SCROLL PROGRESS ━━━━━━━━━━━━━━━━━━━ */
+#prog{position:fixed;top:0;left:0;height:4px;width:0%;background:linear-gradient(90deg,var(--rust),var(--amber),var(--sage));z-index:9999;transition:width .1s}
+ 
+/* ━━━ HERO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.hero{
+  min-height:100vh;
+  background:var(--ink2);
+  display:grid;
+  place-items:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero-texture{
+  position:absolute;inset:0;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 20% 30%, rgba(181,69,27,.18) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 80% 70%, rgba(90,122,82,.12) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(200,134,10,.08) 0%, transparent 60%);
+  pointer-events:none;
+}
+/* wood grain lines */
+.hero-grain{
+  position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:.06;
+  background-image:repeating-linear-gradient(
+    175deg,
+    transparent 0px, transparent 8px,
+    rgba(255,248,236,.8) 8px, rgba(255,248,236,.8) 9px,
+    transparent 9px, transparent 18px
+  );
+}
+.hero-inner{
+  position:relative;z-index:1;
+  text-align:center;padding:4rem 2rem;
+  max-width:900px;margin:0 auto;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--amber);
+  border:1px solid rgba(200,134,10,.35);
+  padding:.4rem 1.2rem;border-radius:4px;
+  margin-bottom:2rem;
+  background:rgba(200,134,10,.08);
+}
+.hero-badge::before,.hero-badge::after{content:'✦';font-size:.6rem}
+.hero-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.8rem,7vw,6rem);
+  font-weight:900;
+  line-height:1.0;
+  color:var(--warm-w);
+  letter-spacing:-.02em;
+  margin-bottom:.8rem;
+}
+.hero-title em{
+  font-style:italic;font-weight:700;
+  color:var(--amber);
+}
+.hero-subtitle{
+  font-size:1rem;font-weight:300;
+  color:rgba(255,248,236,.45);
+  max-width:520px;margin:0 auto 3rem;
+  line-height:1.8;
+}
+/* chapter nav pills in hero */
+.hero-nav{
+  display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;
+  max-width:780px;margin:0 auto 3.5rem;
+}
+.hn{
+  padding:.4rem 1rem;
+  border-radius:3px;
+  font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.05em;
+  border:1px solid;cursor:pointer;text-decoration:none;
+  transition:all .25s;display:inline-block;
+}
+.hn:hover{transform:translateY(-2px)}
+ 
+.hero-stats{
+  display:flex;flex-wrap:wrap;gap:0;justify-content:center;
+  border:1px solid rgba(255,248,236,.1);
+  border-radius:6px;overflow:hidden;
+  max-width:600px;margin:0 auto;
+}
+.hs{
+  flex:1 1 100px;padding:1.2rem .8rem;
+  text-align:center;
+  border-right:1px solid rgba(255,248,236,.08);
+}
+.hs:last-child{border-right:none}
+.hs-n{
+  font-family:'Playfair Display',serif;
+  font-size:2.2rem;font-weight:700;line-height:1;
+  color:var(--amber);
+}
+.hs-l{
+  font-family:'DM Mono',monospace;font-size:.58rem;
+  letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(255,248,236,.3);margin-top:.25rem;
+}
+ 
+/* ━━━ STICKY NAV ━━━━━━━━━━━━━━━━━━━━━━━ */
+.snav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(42,31,14,.96);
+  backdrop-filter:blur(16px);
+  border-bottom:2px solid rgba(181,69,27,.3);
+  padding:.5rem 1.5rem;
+  display:flex;align-items:center;gap:.3rem;
+  flex-wrap:wrap;justify-content:center;
+}
+.sni{
+  display:inline-flex;align-items:center;gap:.35rem;
+  padding:.3rem .75rem;border-radius:3px;
+  font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.05em;
+  text-decoration:none;color:rgba(255,248,236,.4);
+  border:1px solid transparent;transition:all .2s;
+}
+.sni:hover,.sni.active{
+  color:var(--warm-w);
+  border-color:rgba(181,69,27,.4);
+  background:rgba(181,69,27,.12);
+}
+.sni-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+ 
+/* ━━━ SECTION ━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.sec{
+  padding:5rem 1.5rem;
+  position:relative;
+  overflow:hidden;
+}
+.sec:nth-child(even){background:rgba(215,195,155,.15)}
+.sec-inner{max-width:1160px;margin:0 auto}
+ 
+/* decorative corner mark */
+.sec::before{
+  content:'';
+  position:absolute;top:2.5rem;left:2.5rem;
+  width:32px;height:32px;
+  border-top:2px solid;
+  border-left:2px solid;
+  opacity:.15;
+}
+.sec::after{
+  content:'';
+  position:absolute;bottom:2.5rem;right:2.5rem;
+  width:32px;height:32px;
+  border-bottom:2px solid;
+  border-right:2px solid;
+  opacity:.15;
+}
+ 
+/* ━━━ CHAPTER HEADER ━━━━━━━━━━━━━━━━━━ */
+.ch-head{
+  display:grid;
+  grid-template-columns:120px 1fr;
+  gap:2.5rem;align-items:start;
+  margin-bottom:4rem;
+  padding-bottom:2.5rem;
+  border-bottom:1px solid rgba(107,74,36,.2);
+  position:relative;
+}
+.ch-num-block{
+  text-align:center;
+  padding:1rem;
+  border:1px solid rgba(107,74,36,.25);
+  border-radius:4px;
+  background:rgba(215,195,155,.2);
+  position:relative;
+}
+.ch-num-block::before{
+  content:'CAP.';
+  display:block;
+  font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:.2em;
+  color:var(--stone);margin-bottom:.25rem;
+}
+.ch-roman-big{
+  font-family:'Playfair Display',serif;
+  font-size:3.5rem;font-weight:900;line-height:1;
+  color:var(--ch-accent);
+}
+.ch-articles{
+  font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.15em;
+  color:var(--stone);margin-top:.3rem;
+}
+.ch-title-block{}
+.ch-label-tag{
+  font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ch-accent);margin-bottom:.7rem;
+  display:inline-flex;align-items:center;gap:.5rem;
+}
+.ch-label-tag::before{content:'◆';font-size:.5rem}
+.ch-title-big{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.7rem,3.5vw,2.8rem);
+  font-weight:900;line-height:1.05;
+  letter-spacing:-.01em;color:var(--ink);
+  margin-bottom:.8rem;
+}
+.ch-desc-txt{
+  font-size:.9rem;font-weight:300;
+  color:var(--mud);max-width:600px;line-height:1.8;
+}
+ 
+/* ━━━ REVEAL ━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.rev{opacity:0;transform:translateY(20px);transition:opacity .65s,transform .65s}
+.rev.vis{opacity:1;transform:none}
+ 
+/* ━━━ STAT ROW ━━━━━━━━━━━━━━━━━━━━━━━━ */
+.stats{
+  display:flex;flex-wrap:wrap;
+  border:1px solid rgba(107,74,36,.2);
+  border-radius:4px;overflow:hidden;
+  margin-bottom:2rem;
+  background:rgba(215,195,155,.12);
+}
+.stat{
+  flex:1 1 130px;padding:1.4rem 1rem;
+  text-align:center;
+  border-right:1px solid rgba(107,74,36,.15);
+  position:relative;
+}
+.stat:last-child{border-right:none}
+.stat-n{
+  font-family:'Playfair Display',serif;
+  font-size:2.4rem;font-weight:700;line-height:1;
+  color:var(--ch-accent);
+}
+.stat-l{
+  font-family:'DM Mono',monospace;font-size:.6rem;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--stone);margin-top:.3rem;line-height:1.4;
+}
+ 
+/* ━━━ GRID CARDS ━━━━━━━━━━━━━━━━━━━━━━ */
+.grid{
+  display:grid;gap:1px;
+  background:rgba(107,74,36,.2);
+  border-radius:4px;overflow:hidden;
+  margin-bottom:2rem;border:1px solid rgba(107,74,36,.2);
+}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:1fr 1fr 1fr}
+@media(max-width:720px){.g2,.g3{grid-template-columns:1fr}}
+ 
+.card{
+  background:var(--cream);
+  padding:1.75rem;
+  transition:background .2s;
+  position:relative;
+}
+.card:hover{background:var(--warm-w)}
+.card-ico{
+  font-size:1.4rem;margin-bottom:.8rem;
+  display:inline-flex;align-items:center;justify-content:center;
+  width:44px;height:44px;border-radius:3px;
+  background:rgba(107,74,36,.08);
+  border:1px solid rgba(107,74,36,.15);
+}
+.card-title{
+  font-family:'Playfair Display',serif;
+  font-size:1rem;font-weight:700;
+  color:var(--ink);margin-bottom:.5rem;line-height:1.3;
+}
+.card-body{
+  font-size:.83rem;line-height:1.75;
+  color:var(--mud);
+}
+.card-body ul{padding-left:1.1rem}
+.card-body li{margin-bottom:.3rem}
+.card-body strong{color:var(--ink2);font-weight:600}
+ 
+/* ━━━ HIGHLIGHT BOX ━━━━━━━━━━━━━━━━━━━ */
+.hl{
+  border-radius:4px;padding:1.5rem 2rem;
+  margin-bottom:1.5rem;
+  background:rgba(107,74,36,.06);
+  border:1px solid rgba(107,74,36,.18);
+  border-left:4px solid var(--ch-accent);
+  position:relative;
+}
+.hl h4{
+  font-family:'Playfair Display',serif;
+  font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:.4rem;
+}
+.hl p{font-size:.84rem;line-height:1.75;color:var(--mud)}
+.hl p strong{color:var(--ink2)}
+ 
+/* ━━━ TIMELINE ━━━━━━━━━━━━━━━━━━━━━━━━ */
+.tl{margin-bottom:2rem}
+.tl-item{display:grid;grid-template-columns:50px 1fr;gap:0 1rem;position:relative}
+.tl-left{display:flex;flex-direction:column;align-items:center}
+.tl-dot{
+  width:46px;height:46px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;
+  color:var(--warm-w);flex-shrink:0;
+  background:var(--ch-accent);
+  margin-top:1.2rem;z-index:1;
+  border:3px solid var(--parch2);
+  box-shadow:0 0 0 1px var(--ch-accent);
+}
+.tl-line{width:2px;flex:1;background:rgba(107,74,36,.18);margin:.3rem 0}
+.tl-content{
+  background:var(--cream);
+  border:1px solid rgba(107,74,36,.18);
+  border-radius:4px;padding:1.2rem 1.5rem;
+  margin:1rem 0;
+  transition:background .2s;
+}
+.tl-content:hover{background:var(--warm-w)}
+.tl-content h4{
+  font-family:'Playfair Display',serif;
+  font-size:.95rem;font-weight:700;color:var(--ink);margin-bottom:.35rem;
+}
+.tl-content p{font-size:.81rem;line-height:1.7;color:var(--mud)}
+.tl-badge{
+  display:inline-block;margin-top:.5rem;
+  padding:.2rem .65rem;border-radius:3px;
+  font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.05em;
+  background:rgba(107,74,36,.08);border:1px solid rgba(107,74,36,.18);
+  color:var(--stone);
+}
+ 
+/* ━━━ SCORE BARS ━━━━━━━━━━━━━━━━━━━━━━ */
+.scores{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.5rem}
+.sc-item{
+  display:flex;align-items:center;gap:.8rem;
+  padding:.8rem 1rem;border-radius:3px;
+  background:rgba(107,74,36,.05);
+  border:1px solid rgba(107,74,36,.12);
+  transition:background .2s;
+}
+.sc-item:hover{background:rgba(107,74,36,.1)}
+.sc-lbl{font-size:.82rem;font-weight:600;color:var(--ink);min-width:90px}
+.sc-track{flex:1;height:7px;border-radius:999px;background:rgba(107,74,36,.15);overflow:hidden}
+.sc-fill{height:100%;border-radius:999px;background:var(--ch-accent);transition:width 1.1s cubic-bezier(.16,1,.3,1)}
+.sc-range{font-family:'DM Mono',monospace;font-size:.68rem;color:var(--stone);min-width:44px;text-align:right}
+.sc-badge{
+  padding:.2rem .55rem;border-radius:3px;
+  font-family:'DM Mono',monospace;font-size:.62rem;font-weight:500;
+  min-width:52px;text-align:center;
+}
+.b-gold{background:rgba(200,134,10,.15);color:#7a5000;border:1px solid rgba(200,134,10,.3)}
+.b-ok{background:rgba(90,122,82,.15);color:#2d5028;border:1px solid rgba(90,122,82,.3)}
+.b-fail{background:rgba(181,69,27,.15);color:#8b2200;border:1px solid rgba(181,69,27,.3)}
+ 
+/* ━━━ FLOW STEPS ━━━━━━━━━━━━━━━━━━━━━━ */
+.flow{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:1px;background:rgba(107,74,36,.2);
+  border-radius:4px;overflow:hidden;
+  margin-bottom:2rem;border:1px solid rgba(107,74,36,.2);
+}
+.fl-step{
+  background:var(--cream);padding:1.4rem 1rem;
+  text-align:center;position:relative;
+  transition:background .2s;cursor:default;
+}
+.fl-step:hover{background:var(--warm-w)}
+.fl-step::after{
+  content:'→';position:absolute;right:-10px;top:50%;
+  transform:translateY(-50%);
+  font-size:.8rem;color:var(--stone);z-index:1;
+}
+.fl-step:last-child::after{display:none}
+.fl-n{font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:.15em;color:var(--stone);margin-bottom:.4rem}
+.fl-ico{font-size:1.4rem;margin-bottom:.4rem}
+.fl-t{font-family:'Playfair Display',serif;font-size:.82rem;font-weight:700;color:var(--ink);line-height:1.3;margin-bottom:.25rem}
+.fl-s{font-size:.7rem;color:var(--stone);line-height:1.4}
+ 
+/* ━━━ TAG ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.tag{
+  display:inline-block;padding:.22rem .65rem;
+  border-radius:3px;font-size:.7rem;
+  border:1px solid rgba(107,74,36,.2);
+  background:rgba(107,74,36,.07);
+  color:var(--mud);margin:.1rem .05rem;
+}
+ 
+/* ━━━ COMPARISON TABLE ━━━━━━━━━━━━━━━━ */
+.ctable{
+  width:100%;border-collapse:separate;border-spacing:0;
+  margin-bottom:2rem;font-size:.82rem;
+  border-radius:4px;overflow:hidden;
+  border:1px solid rgba(107,74,36,.2);
+}
+.ctable th{
+  padding:.9rem 1.1rem;text-align:left;
+  font-family:'DM Mono',monospace;font-size:.6rem;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--stone);
+  background:rgba(107,74,36,.08);
+  border-bottom:1px solid rgba(107,74,36,.2);
+}
+.ctable td{
+  padding:.8rem 1.1rem;
+  border-top:1px solid rgba(107,74,36,.08);
+  color:var(--mud);line-height:1.5;
+}
+.ctable tr:hover td{background:rgba(215,195,155,.2)}
+.ctable .em{color:var(--ink);font-weight:600}
+.yes{color:var(--sage);font-weight:600}.no{color:var(--rust);font-weight:600}
+ 
+/* ━━━ ROLE CARD ━━━━━━━━━━━━━━━━━━━━━━━ */
+.role-card{
+  background:var(--cream);
+  border:1px solid rgba(107,74,36,.2);
+  border-radius:4px;padding:2rem;margin-bottom:1.5rem;
+}
+.role-ava{
+  width:52px;height:52px;border-radius:4px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;margin-bottom:.8rem;
+  background:rgba(107,74,36,.1);
+  border:1px solid rgba(107,74,36,.2);
+}
+.role-name{
+  font-family:'Playfair Display',serif;
+  font-size:1.05rem;font-weight:700;color:var(--ink);margin-bottom:.2rem;
+}
+.role-sub{font-size:.75rem;color:var(--stone);margin-bottom:.8rem}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.chip{
+  padding:.22rem .6rem;border-radius:3px;
+  font-size:.68rem;border:1px solid rgba(107,74,36,.18);
+  background:rgba(107,74,36,.05);color:var(--mud);
+}
+ 
+/* ━━━ DISP SECTION ━━━━━━━━━━━━━━━━━━━ */
+.disp-sec{
+  background:var(--ink2);
+  padding:5rem 1.5rem;
+  border-top:3px solid var(--rust);
+}
+.disp-inner{max-width:1160px;margin:0 auto}
+.disp-head-label{
+  font-family:'DM Mono',monospace;font-size:.65rem;
+  letter-spacing:.2em;color:var(--amber);margin-bottom:.6rem;
+}
+.disp-head-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.6rem,3vw,2.6rem);
+  font-weight:900;color:var(--warm-w);margin-bottom:.5rem;
+}
+.disp-head-sub{font-size:.88rem;color:rgba(255,248,236,.4);max-width:500px;line-height:1.7}
+ 
+.disp-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:1px;background:rgba(255,248,236,.08);
+  border-radius:4px;overflow:hidden;
+  margin-top:2.5rem;
+  border:1px solid rgba(255,248,236,.08);
+}
+.dc{
+  background:rgba(255,248,236,.03);
+  padding:1.75rem;
+  transition:background .2s;
+}
+.dc:hover{background:rgba(255,248,236,.06)}
+.dc-num{
+  font-family:'DM Mono',monospace;font-size:.58rem;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(255,248,236,.2);margin-bottom:.7rem;
+}
+.dc-title{
+  font-family:'Playfair Display',serif;
+  font-size:.92rem;font-weight:700;
+  color:var(--warm-w);margin-bottom:.45rem;
+}
+.dc-body{font-size:.8rem;line-height:1.75;color:rgba(255,248,236,.45)}
+.dc-body strong{color:rgba(255,248,236,.8)}
+ 
+/* ━━━ CHAPTER COLORS ━━━━━━━━━━━━━━━━━ */
+.c1{--ch-accent:var(--a1)}
+.c2{--ch-accent:var(--a2)}
+.c3{--ch-accent:var(--a3)}
+.c4{--ch-accent:var(--a4)}
+.c5{--ch-accent:var(--a5)}
+.c6{--ch-accent:var(--a6)}
+.c7{--ch-accent:var(--a7)}
+.c8{--ch-accent:var(--a8)}
+ 
+/* accent strip at top of each section */
+.sec-strip{height:3px;background:var(--ch-accent);width:60px;border-radius:2px;margin-bottom:3rem;opacity:.6}
+ 
+/* ━━━ ACCORDION (interactive) ━━━━━━━━━ */
+.acc-item{
+  border:1px solid rgba(107,74,36,.2);border-radius:4px;
+  margin-bottom:.6rem;overflow:hidden;
+  background:var(--cream);
+}
+.acc-btn{
+  width:100%;padding:1rem 1.4rem;
+  display:flex;align-items:center;justify-content:space-between;
+  cursor:pointer;background:transparent;border:none;
+  font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;
+  color:var(--ink);text-align:left;
+  transition:background .2s;
+}
+.acc-btn:hover{background:rgba(107,74,36,.05)}
+.acc-btn .acc-ico{font-size:.8rem;color:var(--stone);flex-shrink:0;transition:transform .3s}
+.acc-btn.open .acc-ico{transform:rotate(45deg)}
+.acc-body{
+  max-height:0;overflow:hidden;transition:max-height .4s ease;
+  font-size:.83rem;line-height:1.75;color:var(--mud);
+}
+.acc-body-inner{padding:.1rem 1.4rem 1.2rem;border-top:1px solid rgba(107,74,36,.12)}
+.acc-body-inner ul{padding-left:1.2rem}
+.acc-body-inner li{margin-bottom:.3rem}
+.acc-body-inner strong{color:var(--ink2)}
+ 
+/* ━━━ PROGRESS RING COUNTER ━━━━━━━━━━ */
+.ring-row{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:center;margin-bottom:2rem}
+.ring-item{text-align:center;cursor:default}
+.ring-wrap{width:88px;height:88px;position:relative;margin:0 auto .5rem}
+.ring-wrap svg{transform:rotate(-90deg)}
+.ring-track{fill:none;stroke:rgba(107,74,36,.15);stroke-width:7}
+.ring-fill{fill:none;stroke-width:7;stroke-linecap:round;stroke:var(--ch-accent);transition:stroke-dashoffset 1.2s cubic-bezier(.16,1,.3,1)}
+.ring-label{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;
+  color:var(--ink);
+}
+.ring-sub{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;color:var(--stone);line-height:1.4}
+ 
+/* ━━━ FOOTER ━━━━━━━━━━━━━━━━━━━━━━━━━ */
+footer{
+  background:var(--ink);
+  border-top:3px solid var(--mud);
+  padding:3rem 1.5rem;text-align:center;
+}
+footer p{
+  font-family:'DM Mono',monospace;font-size:.68rem;
+  letter-spacing:.12em;color:rgba(255,248,236,.2);
+}
+.f-dots{display:flex;gap:.5rem;justify-content:center;margin-top:1rem}
+.fdot{width:8px;height:8px;border-radius:50%}
+ 
+/* section divider */
+.divider{
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(107,74,36,.25),transparent);
+  margin:0 3rem;
+}
+ 
+/* struct tree */
+.struct-root{
+  background:rgba(107,74,36,.08);
+  border:1px solid rgba(107,74,36,.2);
+  border-radius:4px;padding:.9rem 1.5rem;
+  text-align:center;margin-bottom:1rem;
+  font-family:'Playfair Display',serif;font-size:.9rem;font-weight:700;color:var(--ink);
+}
+.struct-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:.6rem;justify-content:center}
+.struct-node{
+  padding:.6rem 1rem;border-radius:4px;
+  font-size:.78rem;color:var(--mud);
+  border:1px solid rgba(107,74,36,.15);
+  background:rgba(107,74,36,.04);
+  min-width:120px;text-align:center;
+  transition:all .2s;line-height:1.35;
+}
+.struct-node:hover{background:rgba(107,74,36,.1);color:var(--ink)}
+ 
+@media(max-width:600px){
+  .ch-head{grid-template-columns:1fr;gap:1.5rem}
+  .hero-stats{flex-wrap:wrap}
+  .hs{min-width:100px}
+}
+</style>
+</head>
+<body>
+ 
+<div id="prog"></div>
+ 
+<!-- ═══════ HERO ═════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-texture"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">Universidad Peruana Los Andes · Vicerrectorado Académico</div>
+    <h1 class="hero-title">
+      Reglamento General<br>de <em>Grados y Títulos</em><br>de Pregrado
+    </h1>
+    <p class="hero-subtitle">Guía visual interactiva de los 8 capítulos del reglamento institucional. El camino completo al Bachillerato y al Título Profesional en la UPLA.</p>
+ 
+    <div class="hero-nav">
+      <a href="#cap1" class="hn" style="border-color:rgba(181,69,27,.5);color:#e8977a;background:rgba(181,69,27,.08)">I · Generales</a>
+      <a href="#cap2" class="hn" style="border-color:rgba(200,134,10,.5);color:#d4aa60;background:rgba(200,134,10,.08)">II · Egresado</a>
+      <a href="#cap3" class="hn" style="border-color:rgba(90,122,82,.5);color:#8cb884;background:rgba(90,122,82,.08)">III · Bachiller</a>
+      <a href="#cap4" class="hn" style="border-color:rgba(156,107,60,.5);color:#c89060;background:rgba(156,107,60,.08)">IV · Título</a>
+      <a href="#cap5" class="hn" style="border-color:rgba(107,74,36,.5);color:#b08040;background:rgba(107,74,36,.08)">V · Tesis</a>
+      <a href="#cap6" class="hn" style="border-color:rgba(122,92,58,.5);color:#b09070;background:rgba(122,92,58,.08)">VI · Suf. Prof.</a>
+      <a href="#cap7" class="hn" style="border-color:rgba(74,107,90,.5);color:#80b098;background:rgba(74,107,90,.08)">VII · Asesor</a>
+      <a href="#cap8" class="hn" style="border-color:rgba(139,69,19,.5);color:#c89060;background:rgba(139,69,19,.08)">VIII · Jurado</a>
+    </div>
+ 
+    <div class="hero-stats">
+      <div class="hs"><div class="hs-n">8</div><div class="hs-l">Capítulos</div></div>
+      <div class="hs"><div class="hs-n">77°</div><div class="hs-l">Artículos</div></div>
+      <div class="hs"><div class="hs-n">12</div><div class="hs-l">Anexos</div></div>
+      <div class="hs"><div class="hs-n">30%</div><div class="hs-l">Similitud máx.</div></div>
+      <div class="hs"><div class="hs-n">45</div><div class="hs-l">Días diploma</div></div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══════ NAV ════════════════════════════════════════ -->
+<nav class="snav">
+  <a href="#cap1" class="sni"><span class="sni-dot" style="background:#b5451b"></span>I. Generales</a>
+  <a href="#cap2" class="sni"><span class="sni-dot" style="background:#c8860a"></span>II. Egresado</a>
+  <a href="#cap3" class="sni"><span class="sni-dot" style="background:#5a7a52"></span>III. Bachiller</a>
+  <a href="#cap4" class="sni"><span class="sni-dot" style="background:#9c6b3c"></span>IV. Título</a>
+  <a href="#cap5" class="sni"><span class="sni-dot" style="background:#6b4a24"></span>V. Tesis</a>
+  <a href="#cap6" class="sni"><span class="sni-dot" style="background:#7a5c3a"></span>VI. Suf. Prof.</a>
+  <a href="#cap7" class="sni"><span class="sni-dot" style="background:#4a6b5a"></span>VII. Asesor</a>
+  <a href="#cap8" class="sni"><span class="sni-dot" style="background:#8b4513"></span>VIII. Jurado</a>
+</nav>
+ 
+<!-- ═══════ CAP I ═══════════════════════════════════════ -->
+<section id="cap1" class="sec c1">
+  <div class="sec-inner">
+    <div class="sec-strip"></div>
+    <div class="ch-head rev">
+      <div class="ch-num-block">
+        <div class="ch-roman-big">I</div>
+        <div class="ch-articles">Arts. 1° – 12°</div>
+      </div>
+      <div class="ch-title-block">
+        <div class="ch-label-tag">Capítulo Primero</div>
+        <h2 class="ch-title-big">Disposiciones<br>Generales y Específicas</h2>
+        <p class="ch-desc-txt">Marco normativo que establece el objeto, la base legal, los principios institucionales y las reglas generales que rigen la obtención de grados académicos y títulos profesionales en la UPLA.</p>
+      </div>
+    </div>
+ 
+    <div class="stats rev">
+      <div class="stat"><div class="stat-n">30%</div><div class="stat-l">Similitud máx. (antiplagios)</div></div>
+      <div class="stat"><div class="stat-n">1 año</div><div class="stat-l">Suspensión por falsificación</div></div>
+      <div class="stat"><div class="stat-n">1 vez</div><div class="stat-l">Expedición del diploma</div></div>
+      <div class="stat"><div class="stat-n">2</div><div class="stat-l">Niveles: Bachiller + Título</div></div>
+    </div>
+ 
+    <div class="grid g3 rev">
+      <div class="card">
+        <div class="card-ico">🎯</div>
+        <div class="card-title">Objeto del Reglamento — Art. 1°</div>
+        <div class="card-body">Normar los <strong>requisitos y procedimientos</strong> para la obtención de grados académicos y títulos profesionales de la Universidad Peruana Los Andes, a nombre de la Nación.</div>
+      </div>
+      <div class="card">
+        <div class="card-ico">⚖️</div>
+        <div class="card-title">Base Legal — Art. 2°</div>
+        <div class="card-body">
+          <ul>
+            <li>Constitución Política del Perú</li>
+            <li>Ley Universitaria N.° 30220</li>
+            <li>Ley 27444 – Proc. Administrativo General</li>
+            <li>D.L. 1246 – Simplificación administrativa</li>
+            <li>Estatuto UPLA · Reglamento SUNEDU</li>
+            <li>Reglamento de Propiedad Intelectual UPLA</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-ico">🔬</div>
+        <div class="card-title">Prevención de Plagio — Art. 7°</div>
+        <div class="card-body">Toda tesis y trabajo de suficiencia profesional será evaluado por <strong>software antiplagios</strong>. Solo se acepta un máximo de <strong>30% de similitud</strong>. Resultado publicado en Repositorio Institucional.</div>
+      </div>
+    </div>
+ 
+    <div class="grid g2 rev">
+      <div class="card">
+        <div class="card-ico">🏛️</div>
+        <div class="card-title">Conferidos a Nombre de la Nación — Arts. 5°, 8°, 9°</div>
+        <div class="card-body">Los grados y títulos son conferidos por el <strong>Consejo Universitario</strong>. Los diplomas son firmados por el <strong>Rector, el Decano y el Secretario General</strong>. La UPLA otorga Grado de Bachiller y Título Profesional en el nivel pregrado.</div>
+      </div>
+      <div class="card">
+        <div class="card-ico">📋</div>
+        <div class="card-title">Principios Clave — Arts. 10°–12°</div>
+        <div class="card-body">
+          <ul>
+            <li><strong>Falsificación:</strong> suspensión del trámite por 1 año + proceso penal</li>
+            <li><strong>Diploma:</strong> expedición por única vez; duplicado solo por pérdida/deterioro</li>
+            <li><strong>Homologación:</strong> quienes estudiaron en el extranjero deben homologar conforme a normas vigentes</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+ 
+<!-- ═══════ CAP II ══════════════════════════════════════ -->
+<section id="cap2" class="sec c2">
+  <div class="sec-inner">
+    <div class="sec-strip"></div>
+    <div class="ch-head rev">
+      <div class="ch-num-block">
+        <div class="ch-roman-big">II</div>
+        <div class="ch-articles">Arts. 13°</div>
+      </div>
+      <div class="ch-title-block">
+        <div class="ch-label-tag">Capítulo Segundo</div>
+        <h2 class="ch-title-big">De la Condición<br>de Egresado</h2>
+        <p class="ch-desc-txt">Define quién es considerado egresado y establece las condiciones que activan ese estatus, como punto de partida para iniciar cualquier trámite de grado o título.</p>
+      </div>
+    </div>
+ 
+    <div class="hl rev">
+      <h4>Definición de Egresado — Art. 13°</h4>
+      <p>Es el <strong>estudiante que ha concluido satisfactoriamente el plan de estudios</strong> de un programa académico de la UPLA. La condición de egresado se activa automáticamente al cumplir el plan curricular completo y es el requisito previo indispensable para iniciar el trámite del Grado de Bachiller.</p>
+    </div>
+ 
+    <div class="grid g2 rev">
+      <div class="card">
+        <div class="card-ico">✅</div>
+        <div class="card-title">Condición de Egresado</div>
+        <div class="card-body">
+          <ul>
+            <li>Haber concluido <strong>todas las asignaturas</strong> del plan de estudios</li>
+            <li>Haber cumplido con las <strong>prácticas preprofesionales</strong> cuando son extracurriculares</li>
+            <li>Haber cumplido con las <strong>actividades de proyección social o voluntariado</strong></li>
+            <li>Acreditar conocimiento de <strong>idioma extranjero</strong> (preferencia inglés)</li>
+            <li><strong>No tener deudas</strong> de ninguna índole con la universidad</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-ico">🚪</div>
+        <div class="card-title">Importancia de esta Condición</div>
+        <div class="card-body">
+          <ul>
+            <li>Es el <strong>punto de partida obligatorio</strong> para todo el proceso</li>
+            <li>Sin el estatus de egresado <strong>no se puede iniciar</strong> el trámite de bachiller ni título</li>
+            <li>Aplica a todas las facultades y programas de la UPLA</li>
+            <li>La verificación la realiza la <strong>Coordinación de Grados y Títulos</strong> de la Facultad</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+ 
+<!-- ═══════ CAP III ═════════════════════════════════════ -->
+<section id="cap3" class="sec c3">
+  <div class="sec-inner">
+    <div class="sec-strip"></div>
+    <div class="ch-head rev">
+      <div class="ch-num-block">
+        <div class="ch-roman-big">III</div>
+        <div class="ch-articles">Arts. 14° – 16°</div>
+      </div>
+      <div class="ch-title-block">
+        <div class="ch-label-tag">Capítulo Tercero</div>
+        <h2 class="ch-title-big">Del Grado<br>Académico de Bachiller</h2>
+        <p class="ch-desc-txt">El Grado de Bachiller es el primer nivel académico de pregrado. Requisito previo e indispensable para acceder al Título Profesional.</p>
+      </div>
+    </div>
+ 
+    <div class="grid g2 rev">
+      <div class="card">
+        <div class="card-ico">📄</div>
+        <div class="card-title">Documentos Requeridos — Art. 15°</div>
+        <div class="card-body">
+          <ul>
+            <li>FUT dirigido al Decanato</li>
+            <li>Pago por diploma de grado de bachiller</li>
+            <li><strong>Fotografía digital JPG:</strong> máx. 70 kb, 300 ppp, 35×43 mm, fondo blanco, ropa formal</li>
+            <li>Traslado externo: constancia de matrícula de universidad de origen</li>
+            <li>Convalidaciones de institutos: adjuntar resolución (solo si hay convenio con UPLA)</li>
+            <li><strong>Presentación de trabajo de investigación</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-ico">🔒</div>
+        <div class="card-title">Condiciones Previas — Art. 14°</div>
+        <div class="card-body">
+          <ul>
+            <li>Ser <strong>egresado del programa</strong> de pregrado</li>
+            <li>Acreditar conocimiento de <strong>idioma extranjero</strong></li>
+            <li>Haber culminado <strong>prácticas preprofesionales</strong> (si son extracurriculares)</li>
+            <li>Haber cumplido <strong>proyección social o voluntariado</strong></li>
+            <li><strong>No tener deudas</strong> de ninguna índole con la universidad</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="tl rev">
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot">1</div><div class="tl-line"></div></div>
+        <div class="tl-content"><h4>Inicio del Trámite</h4><p>El interesado realiza el pago correspondiente e inicia el trámite presentando el FUT y los documentos requeridos al Decanato de su facultad.</p><span class="tl-badge">🏛️ Decanato Facultad</span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot">2</div><div class="tl-line"></div></div>
+        <div class="tl-content"><h4>Verificación de Requisitos — Máx. 15 días hábiles</h4><p>La Coordinación de Grados y Títulos verifica todos los documentos: culminación del plan de estudios, prácticas, proyección social, idioma extranjero y cero deudas.</p><span class="tl-badge">📂 Coord. G&T Facultad</span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot">3</div><div class="tl-line"></div></div>
+        <div class="tl-content"><h4>Aprobación por Consejo de Facultad</h4><p>Con informe favorable, la Coordinación traslada el expediente al Decanato para aprobación del grado por el Consejo de Facultad en la sesión inmediata siguiente.</p><span class="tl-badge">🏫 Consejo de Facultad</span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot">4</div><div class="tl-line"></div></div>
+        <div class="tl-content"><h4>Remisión a Secretaría General — Máx. 5 días hábiles</h4><p>El Secretario Docente expide la resolución respectiva y remite el expediente a la Sección de Grados y Títulos de Secretaría General.</p><span class="tl-badge">🗂️ Secretaría General</span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot">5</div><div class="tl-line"></div></div>
+        <div class="tl-content"><h4>Informe para Consejo Universitario — Máx. 10 días hábiles</h4><p>Secretaría General elabora el informe favorable para ser aprobado por el Consejo Universitario.</p><span class="tl-badge">🏛️ Consejo Universitario</span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot">6</div><div class="tl-line"></div></div>
+        <div class="tl-content"><h4>Expedición del Diploma e Inscripción SUNEDU — Máx. 45 días hábiles</h4><p>Aprobado por Consejo Universitario, se emite la resolución, se expide el diploma y se solicita la inscripción del grado ante SUNEDU. El proceso culmina con el registro en SUNEDU.</p><span class="tl-badge">✅ SUNEDU</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+ 
+<!-- ═══════ CAP IV ══════════════════════════════════════ -->
+<section id="cap4" class="sec c4">
+  <div class="sec-inner">
+    <div class="sec-strip"></div>
+    <div class="ch-head rev">
+      <div class="ch-num-block">
+        <div class="ch-roman-big">IV</div>
+        <div class="ch-articles">Arts. 17° – 19°</div>
+      </div>
+      <div class="ch-title-block">
+        <div class="ch-label-tag">Capítulo Cuarto</div>
+        <h2 class="ch-title-big">Del Título<br>Profesional</h2>
+        <p class="ch-desc-txt">El Título Profesional es el máximo reconocimiento del nivel pregrado. Requiere el Grado de Bachiller más la aprobación de una de las dos modalidades disponibles.</p>
+      </div>
+    </div>
+ 
+    <div class="hl rev">
+      <h4>Requisito Indispensable — Art. 17°</h4>
+      <p>Para obtener el Título Profesional se requiere: <strong>(1) poseer el Grado Académico de Bachiller</strong> y <strong>(2) haber aprobado una Tesis o un Trabajo de Suficiencia Profesional.</strong> Ambas condiciones son obligatorias y no admiten excepción.</p>
+    </div>
+ 
+    <div class="grid g2 rev">
+      <div class="card">
+        <div class="card-ico">🔬</div>
+        <div class="card-title">Modalidad A: Tesis — Art. 18°</div>
+        <div class="card-body">
+          <ul>
+            <li>Puede realizarse de manera <strong>individual</strong> o <strong>grupal (máx. 2 bachilleres)</strong>, incluso de universidades no licenciadas</li>
+            <li>En grupos, requiere compromiso notarial de cesión de derechos de autor</li>
+            <li>Tipos: <strong>cuantitativa, cualitativa o mixta</strong></li>
+            <li>Proceso: Plan de Tesis → Asesor → Jurados → Similitud → Expedito → Sustentación</li>
+            <li>Aplica a <strong>todas las facultades</strong> incluyendo Medicina Humana</li>
+          </ul>
+          <br>
+          <span class="tag">📊 Cuantitativa</span>
+          <span class="tag">🔍 Cualitativa</span>
+          <span class="tag">🔀 Mixta</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-ico">💼</div>
+        <div class="card-title">Modalidad B: Suficiencia Profesional — Art. 19°</div>
+        <div class="card-body">
+          <ul>
+            <li>Solo puede realizarse de manera <strong>individual</strong></li>
+            <li>Requiere <strong>mínimo 2 años acumulativos</strong> de experiencia laboral en la especialidad, <strong>después</strong> de la fecha de expedición del grado de bachiller</li>
+            <li>Se acredita con certificado de trabajo + boletas/recibos de honorarios</li>
+            <li><strong>No aplica</strong> para la Facultad de Medicina Humana</li>
+            <li>Evaluación incluye examen de conocimientos del plan de estudios</li>
+          </ul>
+          <br>
+          <span class="tag">👤 Solo individual</span>
+          <span class="tag">🏢 2 años exp. laboral</span>
+          <span class="tag">⛔ No Medicina Humana</span>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="struct-root rev">🏅 Grado Académico de Bachiller (obligatorio como punto de partida)</div>
+    <div class="struct-row rev">
+      <div class="struct-node">🔬 Modalidad Tesis<br><small>Individual o 2 bachilleres</small></div>
+      <div class="struct-node">💼 Suficiencia Profesional<br><small>Solo individual · 2 años exp.</small></div>
+    </div>
+    <div class="struct-row rev">
+      <div class="struct-node">Asesor designado</div>
+      <div class="struct-node">Revisión + Control similitud</div>
+      <div class="struct-node">Expedito emitido</div>
+      <div class="struct-node">Sustentación pública</div>
+    </div>
+    <div class="struct-root rev" style="border-color:rgba(156,107,60,.4)">📜 Título Profesional · Registro SUNEDU · Fin del proceso</div>
+  </div>
+</section>
+<div class="divider"></div>
+ 
+<!-- ═══════ CAP V ═══════════════════════════════════════ -->
+<section id="cap5" class="sec c5">
+  <div class="sec-inner">
+    <div class="sec-strip"></div>
+    <div class="ch-head rev">
+      <div class="ch-num-block">
+        <div class="ch-roman-big">V</div>
+        <div class="ch-articles">Arts. 20° – 46°</div>
+      </div>
+      <div class="ch-title-block">
+        <div class="ch-label-tag">Capítulo Quinto</div>
+        <h2 class="ch-title-big">Del Plan y Desarrollo<br>de la Tesis</h2>
+        <p class="ch-desc-txt">El capítulo más extenso. Define el ciclo completo de la tesis: desde la propuesta metodológica inicial hasta la sustentación pública y expedición del diploma.</p>
+      </div>
+    </div>
+ 
+    <div class="hl rev">
+      <h4>Subcapítulo I — Del Plan de Tesis (Arts. 20°–30°)</h4>
+      <p>El plan de tesis es la <strong>propuesta metodológica previa</strong>. La inscripción puede realizarse a partir del <strong>9.° ciclo</strong> (programas de 10 semestres), <strong>11.° ciclo</strong> (12 semestres) o <strong>13.° ciclo</strong> (14 semestres).</p>
+    </div>
+ 
+    <div class="stats rev">
+      <div class="stat"><div class="stat-n">9°</div><div class="stat-l">Ciclo mínimo (10 sem.)</div></div>
+      <div class="stat"><div class="stat-n">40%</div><div class="stat-l">Pago mínimo inicial</div></div>
+      <div class="stat"><div class="stat-n">5 d.</div><div class="stat-l">Designación de asesor</div></div>
+      <div class="stat"><div class="stat-n">20 d.</div><div class="stat-l">Informe del asesor</div></div>
+      <div class="stat"><div class="stat-n">1 año</div><div class="stat-l">Plazo ejecución (ampliable)</div></div>
+    </div>
+ 
+    <div class="grid g2 rev">
+      <div class="card">
+        <div class="card-ico">📊</div>
+        <div class="card-title">Estructura Plan Cuantitativo — Art. 29°</div>
+        <div class="card-body">
+          <ul>
+            <li><strong>I. Planteamiento del Problema:</strong> descripción, delimitación, formulación, justificación, objetivos, aspectos éticos</li>
+            <li><strong>II. Marco Teórico:</strong> antecedentes internacionales/nacionales, bases teóricas, marco conceptual</li>
+            <li><strong>III. Hipótesis:</strong> general y específicas, variables, operacionalización</li>
+            <li><strong>IV. Metodología:</strong> método, tipo, nivel, diseño, población, técnicas, procesamiento</li>
+            <li><strong>V. Administración:</strong> presupuesto, cronograma</li>
+            <li>Referencias (APA/Vancouver/IEEE/ISO 690) + Anexos</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-ico">🔍</div>
+        <div class="card-title">Estructura Plan Cualitativo — Art. 29°</div>
+        <div class="card-body">
+          <ul>
+            <li><strong>Cap. I. Planteamiento:</strong> descripción, formulación, justificación, objetivos, ética</li>
+            <li><strong>Cap. II. Marco Teórico:</strong> antecedentes, bases teóricas, categorías y subcategorías</li>
+            <li><strong>Cap. III. Metodología:</strong> método, tipo, nivel, diseño, escenario, sujetos/participantes, análisis, criterios de rigor</li>
+            <li><strong>Cap. IV. Administración:</strong> presupuesto, cronograma</li>
+            <li>Referencias + Anexos (matriz, instrumento, consentimiento, declaración jurada)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="hl rev">
+      <h4>Subcapítulo II — Desarrollo de la Tesis (Arts. 31°–46°)</h4>
+      <p>La tesis es el resultado de una investigación <strong>original y rigurosa</strong> con metodología científica. Inicia con la aprobación del plan y concluye con el registro en SUNEDU.</p>
+    </div>
+ 
+    <div class="stats rev">
+      <div class="stat"><div class="stat-n">5 d.</div><div class="stat-l">Designación jurados</div></div>
+      <div class="stat"><div class="stat-n">15 d.</div><div class="stat-l">Dictamen por jurado</div></div>
+      <div class="stat"><div class="stat-n">2/3</div><div class="stat-l">Informes favorables mín.</div></div>
+      <div class="stat"><div class="stat-n">3</div><div class="stat-l">Oportunidades similitud</div></div>
+      <div class="stat"><div class="stat-n">45 min</div><div class="stat-l">Duración máx. sustentación</div></div>
+      <div class="stat"><div class="stat-n">2</div><div class="stat-l">Oportunidades máx. sustentar</div></div>
+    </div>
+ 
+    <div class="tl rev">
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot">1</div><div class="tl-line"></div></div>
+        <div class="tl-content"><h4>Informe de Aprobación del Asesor — Anexo N.° 9</h4><p>Culminado el desarrollo, el asesor presenta su informe de aprobación junto con la tesis y la hoja de evaluación a la Coordinación de Grados y Títulos.</p><span class="tl-badge">👨‍🏫 Asesor → Coord. G&T</span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot">2</div><div class="tl-line"></div></div>
+        <div class="tl-content"><h4>Pronunciamiento Comité de Ética — Máx. 5 días hábiles</h4><p>La Coordinación de G&T pone en conocimiento del Comité de Ética de la Facultad para su pronunciamiento sobre los aspectos éticos de la investigación.</p><span class="tl-badge">⚖️ Comité de Ética</span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot">3</div><div class="tl-line"></div></div>
+        <div class="tl-content"><h4>Designación de Jurados — Máx. 5 días hábiles</h4><p>El Decano designa los jurados (3 titulares + 1 suplente) mediante acto resolutivo. La Coordinación notifica al bachiller(es), asesor y jurados, adjuntando la tesis.</p><span class="tl-badge">🏛️ Decano · Resolución</span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot">4</div><div class="tl-line"></div></div>
+        <div class="tl-content"><h4>Revisión y Aprobación por Jurados — Máx. 15 días hábiles c/u</h4><p>Los jurados emiten su dictamen. Se requieren <strong>mínimo 2 informes favorables</strong>. Si hay observaciones, el interesado subsana en 30 días hábiles en un solo acto.</p><span class="tl-badge">⚖️ Jurados · Dictamen</span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot">5</div><div class="tl-line"></div></div>
+        <div class="tl-content"><h4>Control de Similitud — Máx. 5 días hábiles · Máx. 3 oportunidades</h4><p>La Oficina de Propiedad Intelectual verifica que la similitud sea menor al <strong>30%</strong>. Plazo de subsanación: 15 días hábiles por observación.</p><span class="tl-badge">🔍 Propiedad Intelectual · &lt;30%</span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot">6</div><div class="tl-line"></div></div>
+        <div class="tl-content"><h4>Expedito para Optar el Título — Art. 36°</h4><p>La Coordinación verifica: pago íntegro, resoluciones, informes favorables, similitud &lt;30%, tesis en PDF/Word, inscripción SUNEDU del bachiller, fotografías, cero deudas.</p><span class="tl-badge">📋 Coord. G&T → Decano</span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot">7</div><div class="tl-line"></div></div>
+        <div class="tl-content"><h4>Sustentación Pública — Art. 37°–41° · Máx. 45 minutos</h4><p>Acto público y presencial. Excepcionalmente no presencial (exterior, enfermedad). El bachiller entrega ejemplares anillados (1 por jurado). Si no puede asistir, solicita postergación con 48 h de anticipación.</p><span class="tl-badge">🎤 Exposición + Defensa</span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot">8</div><div class="tl-line"></div></div>
+        <div class="tl-content"><h4>Expedición del Diploma e Inscripción SUNEDU — Máx. 45 días hábiles</h4><p>Aprobada la sustentación, el expediente pasa al Consejo de Facultad, Secretaría General elabora URL del repositorio, Consejo Universitario aprueba e inscribe en SUNEDU.</p><span class="tl-badge">✅ Diploma · SUNEDU · FIN</span></div>
+      </div>
+    </div>
+ 
+    <div class="grid g2 rev">
+      <div class="card">
+        <div class="card-ico">🏆</div>
+        <div class="card-title">Escala de Calificación — Art. 42°</div>
+        <div class="card-body">
+          <div class="scores" style="gap:.4rem;margin-top:.4rem">
+            <div class="sc-item"><span class="sc-lbl">Excelente</span><div class="sc-track"><div class="sc-fill" style="width:100%"></div></div><span class="sc-range">19–20</span><span class="sc-badge b-gold">✨ APROBADO</span></div>
+            <div class="sc-item"><span class="sc-lbl">Muy Bueno</span><div class="sc-track"><div class="sc-fill" style="width:88%"></div></div><span class="sc-range">17–18</span><span class="sc-badge b-ok">✅ APROBADO</span></div>
+            <div class="sc-item"><span class="sc-lbl">Bueno</span><div class="sc-track"><div class="sc-fill" style="width:76%"></div></div><span class="sc-range">15–16</span><span class="sc-badge b-ok">✅ APROBADO</span></div>
+            <div class="sc-item"><span class="sc-lbl">Regular</span><div class="sc-track"><div class="sc-fill" style="width:64%"></div></div><span class="sc-range">13–14</span><span class="sc-badge b-ok">✅ APROBADO</span></div>
+            <div class="sc-item"><span class="sc-lbl">Desaprobado</span><div class="sc-track"><div class="sc-fill" style="width:55%;background:var(--rust)"></div></div><span class="sc-range">&lt; 13</span><span class="sc-badge b-fail">❌ DESAP.</span></div>
+          </div>
+          <p style="font-size:.73rem;color:var(--stone);margin-top:.4rem">Fracción ≥ 0.5 se redondea a la unidad superior.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-ico">📐</div>
+        <div class="card-title">Estructura de la Tesis — Art. 46°</div>
+        <div class="card-body">
+          <ul>
+            <li><strong>Cuantitativa:</strong> Carátula → Aprobación jurados → Dedicatoria → Agradecimiento → Constancia similitud → Declaración jurada → Resumen/Abstract → Introducción → Cap. I–V (Problema, Marco, Hipótesis, Metodología, Resultados) → Análisis → Conclusiones → Recomendaciones → Referencias → Anexos</li>
+            <li style="margin-top:.4rem"><strong>Cualitativa:</strong> Misma estructura hasta Cap. III (Metodología con escenario y criterios de rigor) → Cap. IV–V → Conclusiones → Referencias → Anexos</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+ 
+<!-- ═══════ CAP VI ══════════════════════════════════════ -->
+<section id="cap6" class="sec c6">
+  <div class="sec-inner">
+    <div class="sec-strip"></div>
+    <div class="ch-head rev">
+      <div class="ch-num-block">
+        <div class="ch-roman-big">VI</div>
+        <div class="ch-articles">Arts. 47° – 65°</div>
+      </div>
+      <div class="ch-title-block">
+        <div class="ch-label-tag">Capítulo Sexto</div>
+        <h2 class="ch-title-big">Modalidad por Trabajo de<br>Suficiencia Profesional</h2>
+        <p class="ch-desc-txt">Una alternativa a la tesis que permite titular mediante la sustentación de un informe basado en experiencia laboral real documentada. Aplica a todas las facultades excepto Medicina Humana.</p>
+      </div>
+    </div>
+ 
+    <div class="stats rev">
+      <div class="stat"><div class="stat-n">2</div><div class="stat-l">Años mínimos de exp. laboral</div></div>
+      <div class="stat"><div class="stat-n">40%</div><div class="stat-l">Pago mínimo al inicio</div></div>
+      <div class="stat"><div class="stat-n">15 d.</div><div class="stat-l">Asesor revisa informe</div></div>
+      <div class="stat"><div class="stat-n">15 d.</div><div class="stat-l">Jurado revisa informe</div></div>
+      <div class="stat"><div class="stat-n">30%</div><div class="stat-l">Similitud máxima permitida</div></div>
+    </div>
+ 
+    <div class="grid g2 rev">
+      <div class="card">
+        <div class="card-ico">📋</div>
+        <div class="card-title">Requisitos de Admisión — Art. 47°</div>
+        <div class="card-body">
+          <ul>
+            <li>Poseer el <strong>Grado Académico de Bachiller</strong></li>
+            <li>Acreditar <strong>mínimo 2 años de experiencia laboral</strong> en la especialidad en el sector público o privado formal, <strong>después</strong> de la fecha de expedición del bachiller</li>
+            <li>Presentar certificado(s) de trabajo + boletas de pago o recibos de honorarios</li>
+            <li><strong>No aplica</strong> para la Facultad de Medicina Humana</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-ico">📄</div>
+        <div class="card-title">Documentos para el Trámite</div>
+        <div class="card-body">
+          <ul>
+            <li>FUT dirigido al Decanato</li>
+            <li>Pago de derechos (mín. 40% al inicio)</li>
+            <li>Fotografía digital JPG (mismas especificaciones que bachiller)</li>
+            <li>Certificado(s) de trabajo que acrediten la experiencia</li>
+            <li>Boletas de pago o recibos de honorarios del período acreditado</li>
+            <li>Cero deudas con la universidad</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="grid g2 rev">
+      <div class="card">
+        <div class="card-ico">🎯</div>
+        <div class="card-title">Categoría A: Presentación y Exposición (4 criterios · 8 pts máx.)</div>
+        <div class="card-body">
+          <ul>
+            <li>Presentación con medios audiovisuales</li>
+            <li>Orden lógico en el desarrollo del tema</li>
+            <li>Tablas, cuadros y gráficos entendibles</li>
+            <li>Congruencia entre objetivos, hipótesis y conclusiones</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-ico">🧠</div>
+        <div class="card-title">Categoría B: Dominio del Tema (6 criterios · 12 pts máx.)</div>
+        <div class="card-body">
+          <ul>
+            <li>Conocimiento del tema</li>
+            <li>Análisis sistemático del tema de investigación</li>
+            <li>Capacidad de argumentación</li>
+            <li>Compara sus resultados con otros estudios</li>
+            <li>Correcta absolución de preguntas</li>
+            <li>Empleo de bibliografía actualizada y pertinente</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="stats rev">
+      <div class="stat"><div class="stat-n">10</div><div class="stat-l">Criterios de evaluación</div></div>
+      <div class="stat"><div class="stat-n">20</div><div class="stat-l">Puntaje máximo (Excelente)</div></div>
+      <div class="stat"><div class="stat-n">13</div><div class="stat-l">Nota mínima aprobatoria</div></div>
+      <div class="stat"><div class="stat-n">15 min</div><div class="stat-l">Tolerancia máx. espera</div></div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+ 
+<!-- ═══════ CAP VII ═════════════════════════════════════ -->
+<section id="cap7" class="sec c7">
+  <div class="sec-inner">
+    <div class="sec-strip"></div>
+    <div class="ch-head rev">
+      <div class="ch-num-block">
+        <div class="ch-roman-big">VII</div>
+        <div class="ch-articles">Arts. 66° – 71°</div>
+      </div>
+      <div class="ch-title-block">
+        <div class="ch-label-tag">Capítulo Séptimo</div>
+        <h2 class="ch-title-big">Del Asesor</h2>
+        <p class="ch-desc-txt">El asesor es el docente ordinario o contratado que guía y acompaña al bachiller durante el proceso de investigación, validando la calidad metodológica y temática de la tesis o informe.</p>
+      </div>
+    </div>
+ 
+    <div class="role-card rev">
+      <div class="role-ava">👨‍🏫</div>
+      <div class="role-name">El Asesor de Tesis / Suficiencia Profesional</div>
+      <div class="role-sub">Arts. 66° – 71° · Designado por el Decano</div>
+      <div class="chips">
+        <span class="chip">Docente ordinario o contratado</span>
+        <span class="chip">Especialidad afín al tema</span>
+        <span class="chip">Grado de Maestro o Doctor</span>
+        <span class="chip">Máx. 5 asesorados simultáneos</span>
+      </div>
+    </div>
+ 
+    <div class="grid g2 rev">
+      <div class="card">
+        <div class="card-ico">✅</div>
+        <div class="card-title">Requisitos del Asesor — Art. 66°</div>
+        <div class="card-body">
+          <ul>
+            <li>Ser docente <strong>ordinario o contratado</strong> de la UPLA</li>
+            <li>Contar con <strong>grado de Maestro o Doctor</strong></li>
+            <li>Tener experiencia en <strong>investigación</strong> (publicaciones, proyectos)</li>
+            <li>Especialidad afín a la línea de investigación del trabajo</li>
+            <li>No tener impedimento legal o ético para el cargo</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-ico">📋</div>
+        <div class="card-title">Funciones del Asesor — Art. 67°</div>
+        <div class="card-body">
+          <ul>
+            <li>Orientar la <strong>elaboración del plan de tesis</strong> y su viabilidad</li>
+            <li>Revisar y aprobar cada etapa de la investigación</li>
+            <li>Emitir el <strong>informe de aprobación final</strong> (Anexo N.° 9)</li>
+            <li>Asistir obligatoriamente al <strong>acto de sustentación</strong></li>
+            <li>Verificar la originalidad y rigor metodológico</li>
+            <li>Asesorar un <strong>máximo de 5 trabajos</strong> simultáneamente</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="acc-item rev">
+      <button class="acc-btn" onclick="toggleAcc(this)">
+        <span>Cambio o Renuncia del Asesor — Art. 68°</span>
+        <span class="acc-ico">+</span>
+      </button>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <ul>
+            <li>El bachiller puede solicitar cambio de asesor al Decanato con <strong>justificación documentada</strong></li>
+            <li>El asesor puede renunciar por causas justificadas (salud, incompatibilidad, traslado)</li>
+            <li>El Decano designa un nuevo asesor en un plazo máximo de <strong>5 días hábiles</strong></li>
+            <li>El nuevo asesor asume el proceso desde el estado actual, sin reiniciar plazos</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="acc-item rev">
+      <button class="acc-btn" onclick="toggleAcc(this)">
+        <span>Honorarios y Reconocimiento — Art. 70°–71°</span>
+        <span class="acc-ico">+</span>
+      </button>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <ul>
+            <li>El asesoramiento es reconocido como <strong>carga lectiva</strong> dentro del Plan de Trabajo del docente</li>
+            <li>La UPLA establece la compensación económica según su escala remunerativa vigente</li>
+            <li>El asesor tiene derecho a figurar como <strong>coautor intelectual</strong> en el repositorio institucional</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+ 
+<!-- ═══════ CAP VIII ════════════════════════════════════ -->
+<section id="cap8" class="sec c8">
+  <div class="sec-inner">
+    <div class="sec-strip"></div>
+    <div class="ch-head rev">
+      <div class="ch-num-block">
+        <div class="ch-roman-big">VIII</div>
+        <div class="ch-articles">Arts. 72° – 77°</div>
+      </div>
+      <div class="ch-title-block">
+        <div class="ch-label-tag">Capítulo Octavo</div>
+        <h2 class="ch-title-big">Del Jurado</h2>
+        <p class="ch-desc-txt">El Jurado es el órgano colegiado responsable de evaluar la calidad de la tesis o informe de suficiencia y de presidir el acto de sustentación pública.</p>
+      </div>
+    </div>
+ 
+    <div class="stats rev">
+      <div class="stat"><div class="stat-n">3</div><div class="stat-l">Miembros titulares</div></div>
+      <div class="stat"><div class="stat-n">1</div><div class="stat-l">Miembro suplente</div></div>
+      <div class="stat"><div class="stat-n">5 d.</div><div class="stat-l">Designación por Decano</div></div>
+      <div class="stat"><div class="stat-n">15 min</div><div class="stat-l">Tolerancia en sustentación</div></div>
+    </div>
+ 
+    <div class="grid g2 rev">
+      <div class="card">
+        <div class="card-ico">👥</div>
+        <div class="card-title">Composición del Jurado — Art. 72°</div>
+        <div class="card-body">
+          <ul>
+            <li>El Jurado está conformado por <strong>3 docentes titulares</strong> y <strong>1 suplente</strong>, todos designados por el Decano</li>
+            <li>Uno de los titulares actúa como <strong>Presidente del Jurado</strong></li>
+            <li>Deben tener grado académico igual o superior al que se va a conferir</li>
+            <li>El asesor <strong>NO forma parte</strong> del Jurado evaluador, pero asiste al acto</li>
+            <li>Especialidad afín a la línea de investigación del trabajo evaluado</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-ico">📋</div>
+        <div class="card-title">Obligaciones del Jurado — Arts. 73°–77°</div>
+        <div class="card-body">
+          <ul>
+            <li>Revisar la tesis o informe en un plazo de <strong>15 días hábiles</strong></li>
+            <li>Emitir dictamen favorable o con observaciones (<strong>Anexo N.° 10</strong>)</li>
+            <li>Asistir obligatoriamente al acto de sustentación</li>
+            <li>Si un titular no emite dictamen en plazo, el <strong>suplente lo reemplaza</strong> en la sustentación</li>
+            <li>Registrar la calificación final en el acta de sustentación</li>
+            <li>La ausencia de <strong>2 titulares</strong> suspende el acto (máx. 15 min de espera)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="grid g2 rev">
+      <div class="card">
+        <div class="card-ico">📊</div>
+        <div class="card-title">Plan Cuantitativo — Puntaje Asesor (Anexo N.° 3)</div>
+        <div class="card-body">
+          <div class="scores" style="gap:.4rem;margin-top:.4rem">
+            <div class="sc-item"><span class="sc-lbl">Bueno</span><div class="sc-track"><div class="sc-fill" style="width:100%"></div></div><span class="sc-range">25–31</span><span class="sc-badge b-ok">Aprobado</span></div>
+            <div class="sc-item"><span class="sc-lbl">Regular</span><div class="sc-track"><div class="sc-fill" style="width:74%"></div></div><span class="sc-range">16–24</span><span class="sc-badge b-gold">Obs. menores</span></div>
+            <div class="sc-item"><span class="sc-lbl">Malo</span><div class="sc-track"><div class="sc-fill" style="width:48%;background:var(--rust)"></div></div><span class="sc-range">0–15</span><span class="sc-badge b-fail">Obs. mayores</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-ico">🔍</div>
+        <div class="card-title">Informe Final Cuantitativo — Puntaje (Anexo N.° 5)</div>
+        <div class="card-body">
+          <div class="scores" style="gap:.4rem;margin-top:.4rem">
+            <div class="sc-item"><span class="sc-lbl">Bueno</span><div class="sc-track"><div class="sc-fill" style="width:100%"></div></div><span class="sc-range">25–38</span><span class="sc-badge b-ok">Aprobado</span></div>
+            <div class="sc-item"><span class="sc-lbl">Regular</span><div class="sc-track"><div class="sc-fill" style="width:65%"></div></div><span class="sc-range">13–24</span><span class="sc-badge b-gold">Obs. menores</span></div>
+            <div class="sc-item"><span class="sc-lbl">Malo</span><div class="sc-track"><div class="sc-fill" style="width:32%;background:var(--rust)"></div></div><span class="sc-range">0–12</span><span class="sc-badge b-fail">Desaprobado</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══════ DISPOSICIONES ═══════════════════════════════ -->
+<section class="disp-sec">
+  <div class="disp-inner">
+    <div class="rev">
+      <div class="disp-head-label">◆ Disposiciones Complementarias · Transitorias · Finales</div>
+      <h2 class="disp-head-title">Reglas Adicionales del Sistema</h2>
+      <p class="disp-head-sub">Normas que complementan los capítulos anteriores y regulan situaciones especiales del proceso de titulación.</p>
+    </div>
+ 
+    <div class="disp-grid rev">
+      <div class="dc">
+        <div class="dc-num">Complementaria Primera</div>
+        <div class="dc-title">Plazo Global de Trámite</div>
+        <div class="dc-body">Las facultades deben tramitar la aprobación de bachiller o título en <strong>20 días hábiles</strong> tras la sustentación. El área de G&T entrega el diploma en <strong>45 días hábiles</strong> tras la aprobación del Consejo Universitario.</div>
+      </div>
+      <div class="dc">
+        <div class="dc-num">Complementaria Segunda</div>
+        <div class="dc-title">Tesis Grupal y Renuncia</div>
+        <div class="dc-body">En grupos de 2, se requiere <strong>compromiso notarial</strong> que establezca la cesión de derechos de autor al otro integrante si uno desaparece. Si transcurren 2 meses sin presentarse, el Consejo de Facultad autoriza la continuidad al solicitante.</div>
+      </div>
+      <div class="dc">
+        <div class="dc-num">Complementaria Tercera</div>
+        <div class="dc-title">Competencia de Revisión</div>
+        <div class="dc-body">Las observaciones sobre <strong>formato, metodología y temática</strong> son competencia exclusiva de asesores y jurados. Los aspectos éticos son del Comité de Ética. El personal administrativo <strong>no puede revisar</strong> estos aspectos bajo pena de proceso disciplinario.</div>
+      </div>
+      <div class="dc">
+        <div class="dc-num">Complementaria Sexta</div>
+        <div class="dc-title">Suspensión de Sustentación</div>
+        <div class="dc-body">La sustentación se suspende si faltan <strong>2 miembros titulares</strong> (previa justificación). El plazo máximo de espera es <strong>15 minutos</strong>, registrado en acta firmada por los presentes.</div>
+      </div>
+      <div class="dc">
+        <div class="dc-num">Complementaria Novena</div>
+        <div class="dc-title">Plagio durante el Proceso</div>
+        <div class="dc-body">Si se detecta <strong>copia ilegal o plagio</strong> durante el proceso de titulación, se suspende el trámite y se abre proceso administrativo. Si se establece responsabilidad, se actúa conforme a Ley.</div>
+      </div>
+      <div class="dc">
+        <div class="dc-num">Transitoria Primera</div>
+        <div class="dc-title">Universidades no Licenciadas</div>
+        <div class="dc-body">Bachilleres de universidades no licenciadas pueden optar el título en la UPLA presentando: FUT, pago, diploma de bachiller <strong>legalizado por notario</strong> y constancia de registro en SUNEDU. El expediente es evaluado antes de continuar.</div>
+      </div>
+      <div class="dc">
+        <div class="dc-num">Transitoria Segunda</div>
+        <div class="dc-title">Matriculados 2016–2019</div>
+        <div class="dc-body">Los matriculados desde el 1 de enero de 2016 y egresados hasta el 31 de diciembre de 2019 deben realizar un <strong>trabajo de investigación</strong> para obtener el bachillerato.</div>
+      </div>
+      <div class="dc">
+        <div class="dc-num">Final Octava</div>
+        <div class="dc-title">Fin Oficial del Proceso</div>
+        <div class="dc-body">El proceso de obtención del grado de bachiller y título profesional termina con su <strong>registro en SUNEDU</strong> (Art. 9° del Reglamento del Registro Nacional de Grados y Títulos).</div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══════ FOOTER ══════════════════════════════════════ -->
+<footer>
+  <p>REGLAMENTO GENERAL DE GRADOS Y TÍTULOS DE PREGRADO · UPLA · VICERRECTORADO ACADÉMICO</p>
+  <p style="margin-top:.35rem">8 Capítulos · 77 Artículos · 12 Anexos · Disposiciones Complementarias, Transitorias y Finales</p>
+  <div class="f-dots">
+    <span class="fdot" style="background:#b5451b"></span>
+    <span class="fdot" style="background:#c8860a"></span>
+    <span class="fdot" style="background:#5a7a52"></span>
+    <span class="fdot" style="background:#9c6b3c"></span>
+    <span class="fdot" style="background:#6b4a24"></span>
+    <span class="fdot" style="background:#7a5c3a"></span>
+    <span class="fdot" style="background:#4a6b5a"></span>
+    <span class="fdot" style="background:#8b4513"></span>
+  </div>
+</footer>
+ 
+<script>
+// ── SCROLL PROGRESS ──
+const progBar = document.getElementById('prog');
+window.addEventListener('scroll', () => {
+  const pct = (window.scrollY / (document.body.scrollHeight - innerHeight)) * 100;
+  progBar.style.width = Math.min(pct, 100) + '%';
+});
+ 
+// ── REVEAL ON SCROLL ──
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+}, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.rev').forEach(el => obs.observe(el));
+ 
+// ── ACTIVE NAV ──
+const secs = document.querySelectorAll('section[id]');
+const snis = document.querySelectorAll('.sni');
+const io2 = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      snis.forEach(n => n.classList.remove('active'));
+      const a = document.querySelector('.sni[href="#' + e.target.id + '"]');
+      if (a) a.classList.add('active');
+    }
+  });
+}, { threshold: 0.35 });
+secs.forEach(s => io2.observe(s));
+ 
+// ── SCORE BAR ANIMATE ──
+const scoreObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.sc-fill').forEach(f => {
+        const w = f.style.width;
+        f.style.width = '0%';
+        setTimeout(() => { f.style.width = w; }, 120);
+      });
+    }
+  });
+}, { threshold: 0.25 });
+document.querySelectorAll('.card, .stats').forEach(el => scoreObs.observe(el));
+ 
+// ── ACCORDION ──
+function toggleAcc(btn) {
+  btn.classList.toggle('open');
+  const body = btn.nextElementSibling;
+  if (btn.classList.contains('open')) {
+    body.style.maxHeight = body.scrollHeight + 'px';
+  } else {
+    body.style.maxHeight = '0';
+  }
+}
+</script>
+</body>
+</html>
+ 
